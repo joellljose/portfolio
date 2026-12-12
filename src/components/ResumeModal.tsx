@@ -82,16 +82,16 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
             </h2>
             <div className="space-y-1 text-xs text-slate-300">
               <p>
-                <strong className="text-white">Programming Languages:</strong> Python, Java, JavaScript, Dart, C++, C, PHP, SQL, HTML
+                <strong className="text-white">Programming Languages:</strong> Java, Python, C, C++, JavaScript, PHP, Dart, HTML5 / CSS3
               </p>
               <p>
-                <strong className="text-white">Tools &amp; Technologies:</strong> Git, GitHub, Docker, Firebase, Flutter, Node.js, Google Gemini API
+                <strong className="text-white">Database Management:</strong> SQL, MySQL, PostgreSQL, Firebase
               </p>
               <p>
-                <strong className="text-white">Core Concepts:</strong> Data Structures, Object-Oriented Programming, Operating Systems, Database Fundamentals, Web Development
+                <strong className="text-white">Tools &amp; Technologies:</strong> Git, GitHub, Docker, VS Code, Linux, Flutter, Node.js, Google Gemini API
               </p>
               <p>
-                <strong className="text-white">Soft Skills:</strong> Communication, Teamwork, Time Management, Problem-Solving, Quick Learning
+                <strong className="text-white">Soft Skills:</strong> {RESUME_DATA.additional.softSkills.map((s) => s.name).join(', ')}
               </p>
             </div>
           </div>
@@ -102,72 +102,62 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
               EDUCATION
             </h2>
             <div className="space-y-3 text-xs">
-              <div>
-                <div className="flex justify-between font-bold text-white">
-                  <span>B.Tech Computer Science Engineering, Baselios Mathews II College of Engineering</span>
-                  <span className="font-mono text-emerald-400">August 2023 – Present</span>
-                </div>
-                <div className="flex justify-between text-slate-400 font-mono text-[11px]">
-                  <span>CGPA: 7.88</span>
-                  <span>Sasthamkotta, Kollam, Kerala</span>
-                </div>
-              </div>
-
-              <div>
-                <div className="flex justify-between font-bold text-white">
-                  <span>12th (+2) Computer Science, CVKMHSS</span>
-                  <span className="font-mono text-emerald-400">June 2021 – March 2023</span>
-                </div>
-                <div className="flex justify-between text-slate-400 font-mono text-[11px]">
-                  <span>Percentage: 86%</span>
-                  <span>Eastkallada, Kollam, Kerala</span>
-                </div>
-              </div>
+              {RESUME_DATA.timeline
+                .filter((item) => item.type === 'education')
+                .map((edu) => (
+                  <div key={edu.id}>
+                    <div className="flex justify-between font-bold text-white">
+                      <span>{edu.degree}, {edu.institution}</span>
+                      <span className="font-mono text-emerald-400">{edu.period}</span>
+                    </div>
+                    <div className="flex justify-between text-slate-400 font-mono text-[11px]">
+                      <span>{edu.scoreLabel}: {edu.score}</span>
+                      <span>{edu.location}</span>
+                    </div>
+                  </div>
+                ))}
             </div>
           </div>
 
           {/* Academic Projects */}
           <div className="space-y-4">
             <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-400 border-b border-emerald-500/20 pb-1">
-              ACADEMIC PROJECTS
+              PROJECTS
             </h2>
             <div className="space-y-4 text-xs">
-              {/* Project 1 */}
-              <div className="space-y-1.5">
-                <div className="flex justify-between font-bold text-white">
-                  <span>AI KTU Notes App | <span className="font-mono font-normal text-slate-300">Flutter, Dart, Python, Firebase, Google Gemini API</span></span>
-                  <a href={RESUME_DATA.personal.github} target="_blank" rel="noreferrer" className="text-emerald-400 hover:underline font-mono">Project Link</a>
+              {RESUME_DATA.projects.map((project) => (
+                <div key={project.id} className="space-y-1.5">
+                  <div className="flex justify-between font-bold text-white">
+                    <span>
+                      {project.title} | <span className="font-mono font-normal text-slate-300">{project.stack.join(', ')}</span>
+                    </span>
+                    <a href={project.githubUrl} target="_blank" rel="noreferrer" className="text-emerald-400 hover:underline font-mono">
+                      Project Link
+                    </a>
+                  </div>
+                  <ul className="list-disc pl-5 space-y-1 text-slate-300 text-xs">
+                    {project.highlights.map((bullet, idx) => (
+                      <li key={idx}>{bullet}</li>
+                    ))}
+                  </ul>
                 </div>
-                <ul className="list-disc pl-5 space-y-1 text-slate-300 text-xs">
-                  <li>Architected an AI-powered KTU study application using Flutter, Dart, Firebase, and Google Gemini API, combining syllabus-based notes, quizzes, community discussions, and personalized learning tools.</li>
-                  <li>Integrated Gemini-powered doubt resolution, code explanation, summarization, diagram generation, and semantic search to provide interactive learning assistance within the mobile app.</li>
-                  <li>Implemented Firebase Authentication, Firestore, Cloud Storage, real-time synchronization, and role-based access control for secure user management and academic resource delivery.</li>
-                </ul>
-              </div>
-
-              {/* Project 2 */}
-              <div className="space-y-1.5">
-                <div className="flex justify-between font-bold text-white">
-                  <span>MeetMash | <span className="font-mono font-normal text-slate-300">JavaScript, Gemini API, Chrome APIs</span></span>
-                  <a href={RESUME_DATA.personal.github} target="_blank" rel="noreferrer" className="text-emerald-400 hover:underline font-mono">Project Link</a>
-                </div>
-                <ul className="list-disc pl-5 space-y-1 text-slate-300 text-xs">
-                  <li>Built an AI-powered Google Meet Chrome extension using JavaScript and Gemini API to capture live captions and generate executive summaries, topic insights, and actionable meeting tasks.</li>
-                  <li>Implemented real-time transcript de-duplication with MutationObserver and persistent task tracking using browser local storage, ensuring clean transcripts and reliable checklist state.</li>
-                  <li>Developed automated action-item extraction, priority/deadline detection, and Markdown export, enabling users to convert meeting discussions into structured, downloadable outputs.</li>
-                </ul>
-              </div>
+              ))}
             </div>
           </div>
 
           {/* Certifications */}
           <div className="space-y-2">
             <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-400 border-b border-emerald-500/20 pb-1">
-              CERTIFICATIONS
+              CERTIFICATIONS &amp; MILESTONES
             </h2>
             <ul className="list-disc pl-5 space-y-1 text-xs text-slate-300">
-              <li>24 Hour National-Level Gen.AI Hackathon (Certificate of Participation) – MBITS / HexinOX, March 2025</li>
-              <li>Cloud Computing Internship – Networkz Systems, July 2026</li>
+              {RESUME_DATA.timeline
+                .filter((item) => item.type !== 'education')
+                .map((item) => (
+                  <li key={item.id}>
+                    {item.degree} ({item.score}) – {item.institution}, {item.period}
+                  </li>
+                ))}
             </ul>
           </div>
 
@@ -177,7 +167,11 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
               ADDITIONAL INFORMATION
             </h2>
             <ul className="list-disc pl-5 space-y-1 text-xs text-slate-300">
-              <li>Memberships: IEEE Student Member, BMCE – participating in technical activities, workshops, and professional development initiatives.</li>
+              {RESUME_DATA.additional.memberships.map((m) => (
+                <li key={m.title}>
+                  Memberships: {m.title}, {m.org} – {m.desc}
+                </li>
+              ))}
             </ul>
           </div>
         </div>

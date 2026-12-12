@@ -108,12 +108,73 @@ export const TechLogo: React.FC<TechLogoProps> = ({ name, className = "w-6 h-6",
       );
 
     case 'firebase':
+    case 'firebaseauthentication':
+    case 'cloudfirestore':
       return (
         <svg className={className} width={size} height={size} viewBox="0 0 128 128">
           <path fill="#FFA000" d="M22.8 91.1L3.9 55.4c-1.3-2.5-.5-5.7 1.9-7.1 2.2-1.2 5-.6 6.5 1.4l15 20.3L44.8 37c1.4-2.7 4.7-3.7 7.4-2.3 1.4.7 2.4 2 2.7 3.5l10.4 52.9H22.8z"/>
           <path fill="#F57C00" d="M72.2 4.9c1.5-2.7 4.9-3.6 7.6-2.1 1.4.8 2.3 2.1 2.6 3.6l41.7 84.7H65.3l6.9-91.2z"/>
           <path fill="#FFCA28" d="M124.1 91.1L107.6 19.3c-.6-2.9-3.4-4.8-6.3-4.2-1.7.3-3.1 1.4-3.8 2.9L22.8 91.1h101.3z"/>
           <path fill="#FFA000" d="M3.9 91.1l54.8 30.8c3.3 1.9 7.4 1.9 10.7 0l54.8-30.8-60.1 34.6L3.9 91.1z"/>
+        </svg>
+      );
+
+    case 'mysql':
+      return (
+        <svg className={className} width={size} height={size} viewBox="0 0 128 128" fill="none">
+          <rect x="10" y="18" width="108" height="92" rx="18" fill="#0F2942" stroke="#4479A1" strokeWidth="6" />
+          <path d="M28 84V44h10l12 20 12-20h10v40h-9V59l-11 18h-4L37 59v25h-9z" fill="#4479A1" />
+          <path d="M84 44h10l14 40h-10l-2.5-8H82.5L80 84H70l14-40zm5 12l-4 12h8l-4-12z" fill="#F29111" />
+        </svg>
+      );
+
+    case 'postgresql':
+    case 'postgres':
+      return (
+        <svg className={className} width={size} height={size} viewBox="0 0 128 128" fill="none">
+          <circle cx="64" cy="64" r="54" fill="#1B3B5A" stroke="#336791" strokeWidth="6" />
+          <path d="M44 44c0-11 9-18 20-18s20 7 20 18v24c0 12-7 22-16 26v10h-8V94c-9-4-16-14-16-26V44z" fill="#336791" stroke="#E2E8F0" strokeWidth="4" />
+          <circle cx="56" cy="52" r="4" fill="#FFFFFF" />
+          <circle cx="72" cy="52" r="4" fill="#FFFFFF" />
+          <path d="M56 70c4 4 12 4 16 0" stroke="#FFFFFF" strokeWidth="4" strokeLinecap="round" />
+        </svg>
+      );
+
+    case 'vscode':
+      return (
+        <svg className={className} width={size} height={size} viewBox="0 0 128 128" fill="none">
+          <path d="M91 12L116 24v80l-25 12L36 74 18 88 8 80l20-16L8 48l10-8 18 14L91 12z" fill="#007ACC" />
+          <path d="M91 12v104l25-12V24L91 12z" fill="#1F9CF0" />
+          <path d="M91 36L52 64l39 28V36z" fill="#0B3B60" />
+        </svg>
+      );
+
+    case 'linux':
+      return (
+        <svg className={className} width={size} height={size} viewBox="0 0 128 128" fill="none">
+          <ellipse cx="64" cy="70" rx="34" ry="42" fill="#1E293B" stroke="#FCC624" strokeWidth="4" />
+          <ellipse cx="64" cy="76" rx="22" ry="28" fill="#F8FAFC" />
+          <circle cx="54" cy="40" r="4" fill="#F8FAFC" />
+          <circle cx="74" cy="40" r="4" fill="#F8FAFC" />
+          <path d="M54 49l10 8 10-8H54z" fill="#FCC624" />
+          <ellipse cx="46" cy="112" rx="14" ry="7" fill="#FCC624" />
+          <ellipse cx="82" cy="112" rx="14" ry="7" fill="#FCC624" />
+        </svg>
+      );
+
+    case 'restapi':
+      return (
+        <svg className={className} width={size} height={size} viewBox="0 0 128 128" fill="none">
+          <rect x="14" y="24" width="100" height="80" rx="14" fill="#0B1F16" stroke="#10B981" strokeWidth="6" />
+          <path d="M40 50l-16 14 16 14M88 50l16 14-16 14M70 42L58 86" stroke="#34D399" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      );
+
+    case 'generativeai':
+      return (
+        <svg className={className} width={size} height={size} viewBox="0 0 128 128" fill="none">
+          <path d="M64 10l12 36 36 12-36 12-12 36-12-36-36-12 36-12 12-36z" fill="#34D399" />
+          <path d="M98 16l5 15 15 5-15 5-5 15-5-15-15-5 15-5 5-15z" fill="#60A5FA" />
         </svg>
       );
 

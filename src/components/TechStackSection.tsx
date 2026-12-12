@@ -5,6 +5,13 @@ import { TechLogo } from './TechLogos';
 export const TechStackSection: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<'all' | 'languages' | 'frameworks-cloud' | 'tools-ai'>('all');
 
+  const counts = {
+    all: RESUME_DATA.skills.length,
+    languages: RESUME_DATA.skills.filter((s) => s.category === 'languages').length,
+    frameworksCloud: RESUME_DATA.skills.filter((s) => s.category === 'frameworks-cloud').length,
+    toolsAi: RESUME_DATA.skills.filter((s) => s.category === 'tools-ai').length,
+  };
+
   const filteredSkills = RESUME_DATA.skills.filter((s) => {
     if (selectedCategory === 'all') return true;
     return s.category === selectedCategory;
@@ -26,10 +33,10 @@ export const TechStackSection: React.FC = () => {
         {/* Category Filters */}
         <div className="flex flex-wrap gap-1.5">
           {[
-            { id: 'all', label: 'All (16)' },
-            { id: 'languages', label: 'Languages (9)' },
-            { id: 'frameworks-cloud', label: 'Frameworks & Cloud (4)' },
-            { id: 'tools-ai', label: 'AI & Tools (3)' },
+            { id: 'all', label: `All (${counts.all})` },
+            { id: 'languages', label: `Languages (${counts.languages})` },
+            { id: 'frameworks-cloud', label: `Frameworks & Cloud (${counts.frameworksCloud})` },
+            { id: 'tools-ai', label: `AI & Tools (${counts.toolsAi})` },
           ].map((tab) => (
             <button
               key={tab.id}

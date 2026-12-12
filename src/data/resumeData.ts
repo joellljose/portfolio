@@ -47,18 +47,18 @@ export const RESUME_DATA = {
     email: "joeljose9212@gmail.com",
     phone: "+91 9207801787",
     location: "Kollam, Kerala, India",
-    linkedin: "https://linkedin.com/in/joellljose",
+    linkedin: "https://www.linkedin.com/in/joellljose/",
     linkedinUsername: "joellljose",
     github: "https://github.com/joellljose",
     githubUsername: "joellljose",
-    summary: `Final-year B.Tech Computer Science Engineering student with hands-on experience in Python, JavaScript, and Flutter through academic projects, including AI-powered applications built on the Google Gemini API. Strong interest in artificial intelligence, machine learning, software development, and cybersecurity, backed by solid problem-solving, teamwork, and communication skills. Seeking an opportunity as a Software Engineer to apply technical knowledge, contribute to real-world projects, and grow professionally.`,
+    summary: `Motivated and detail-oriented final-year B.Tech Computer Science and Engineering student with knowledge of programming, web development, and database management. Possess strong problem-solving, analytical, communication, and teamwork skills, with hands-on experience through academic projects and internships. Eager to learn new technologies, enhance technical expertise, and contribute to organizational growth while building a successful career in the IT industry.`,
     status: "Available for Software Engineering Roles & Opportunities",
     openToRoles: ["Software Engineer", "AI / Full-Stack Developer", "Flutter / Mobile Developer", "Graduate Engineer Trainee"],
   },
 
   stats: [
     { label: "Core Projects", value: "2+", change: "AI & Full-Stack", icon: "Code2" },
-    { label: "Tech Stack", value: "16+", change: "Languages & Tools", icon: "Layers" },
+    { label: "Tech Stack", value: "20+", change: "Languages & Tools", icon: "Layers" },
     { label: "B.Tech CGPA", value: "7.88", change: "Computer Science", icon: "GraduationCap" },
     { label: "GenAI Hackathon", value: "24h", change: "National Level", icon: "Trophy" },
   ],
@@ -369,6 +369,38 @@ app.post('/api/summarize', async (req, res) => {
 });`,
     },
     {
+      id: "mysql",
+      name: "MySQL",
+      category: "frameworks-cloud",
+      proficiency: 85,
+      highlight: "Relational database management, schema modeling, joins, and query optimization",
+      color: "#4479A1",
+      glow: "rgba(68, 121, 161, 0.4)",
+      iconType: "mysql",
+      snippetLang: "sql",
+      codeSnippet: `CREATE TABLE ktu_resources (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  subject_code VARCHAR(16) NOT NULL,
+  title VARCHAR(255) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);`,
+    },
+    {
+      id: "postgresql",
+      name: "PostgreSQL",
+      category: "frameworks-cloud",
+      proficiency: 82,
+      highlight: "ACID-compliant relational storage, indexing, and complex analytical queries",
+      color: "#336791",
+      glow: "rgba(51, 103, 145, 0.4)",
+      iconType: "postgresql",
+      snippetLang: "sql",
+      codeSnippet: `SELECT subject_code, COUNT(*) AS note_count
+FROM ktu_resources
+GROUP BY subject_code
+ORDER BY note_count DESC;`,
+    },
+    {
       id: "docker",
       name: "Docker",
       category: "frameworks-cloud",
@@ -423,6 +455,35 @@ jobs:
       - name: Run Unit Tests
         run: npm test`,
     },
+    {
+      id: "vscode",
+      name: "VS Code",
+      category: "tools-ai",
+      proficiency: 92,
+      highlight: "Primary IDE for full-stack, mobile, and AI development with integrated debugging",
+      color: "#007ACC",
+      glow: "rgba(0, 122, 204, 0.4)",
+      iconType: "vscode",
+      snippetLang: "json",
+      codeSnippet: `{
+  "editor.formatOnSave": true,
+  "typescript.tsdk": "node_modules/typescript/lib"
+}`,
+    },
+    {
+      id: "linux",
+      name: "Linux",
+      category: "tools-ai",
+      proficiency: 84,
+      highlight: "Shell scripting, process management, POSIX environment, and server workflows",
+      color: "#FCC624",
+      glow: "rgba(252, 198, 36, 0.4)",
+      iconType: "linux",
+      snippetLang: "bash",
+      codeSnippet: `# Inspect running services and resource usage
+systemctl status docker
+ps aux | grep node`,
+    },
   ] as SkillItem[],
 
   coreConcepts: [
@@ -462,19 +523,21 @@ jobs:
     {
       id: "ktu-notes-app",
       title: "AI KTU Notes App",
-      tagline: "Intelligent Academic Companion with Gemini AI & Real-time Cloud Sync",
+      tagline: "Mobile Application Developer – Academic Mini Project",
       category: "Mobile / AI / Full-Stack",
-      period: "Academic Project",
-      stack: ["Flutter", "Dart", "Python", "Firebase", "Google Gemini API", "Cloud Storage"],
-      badge: "Flagship Mobile Project",
+      period: "Academic Mini Project",
+      stack: ["Flutter", "Dart", "Firebase Authentication", "Cloud Firestore", "Google Gemini API", "REST API", "Generative AI"],
+      badge: "Academic Mini Project",
       accentColor: "#38bdf8",
-      githubUrl: "https://github.com/joellljose",
+      githubUrl: "https://github.com/joellljose/ktu_notes_app/",
       demoUrl: "#ktu-demo",
-      summary: "Architected a comprehensive mobile learning assistant designed for KTU engineering students, integrating Gemini-powered doubt resolution and real-time syllabus notes.",
+      summary: "Developed an AI-powered mobile learning application for KTU engineering students using Flutter and Firebase, integrating Google Gemini API for AI-assisted study tools.",
       highlights: [
-        "Architected an AI-powered KTU study application using Flutter, Dart, Firebase, and Google Gemini API, combining syllabus-based notes, quizzes, community discussions, and personalized learning tools.",
-        "Integrated Gemini-powered doubt resolution, code explanation, summarization, diagram generation, and semantic search to provide interactive learning assistance within the mobile app.",
-        "Implemented Firebase Authentication, Firestore, Cloud Storage, real-time synchronization, and role-based access control (RBAC) for secure user management and academic resource delivery.",
+        "Developed an AI-powered mobile learning application for KTU engineering students using Flutter and Firebase.",
+        "Integrated Google Gemini API for AI chatbot, code explanation, note summarization, diagram generation, and smart search.",
+        "Implemented secure user authentication and role-based access control for students and administrators.",
+        "Developed structured syllabus navigation, PDF viewing, bookmarking, and academic resource management.",
+        "Implemented real-time community discussions, student note contributions, and interactive quizzes using Firebase.",
       ],
     },
     {
@@ -530,9 +593,9 @@ jobs:
     },
     {
       id: "btech-degree",
-      degree: "B.Tech in Computer Science Engineering",
+      degree: "B.Tech in Computer Science & Engineering",
       institution: "Baselios Mathews II College of Engineering",
-      period: "August 2023 – Present",
+      period: "Sept 2023 – Mar 2027",
       location: "Sasthamkotta, Kollam, Kerala",
       score: "7.88",
       scoreLabel: "CGPA",
@@ -545,9 +608,9 @@ jobs:
     },
     {
       id: "higher-secondary",
-      degree: "12th (+2) Computer Science",
+      degree: "Plus Two — Computer Science",
       institution: "CVKMHSS",
-      period: "June 2021 – March 2023",
+      period: "Jun 2021 – Mar 2023",
       location: "Eastkallada, Kollam, Kerala",
       score: "86%",
       scoreLabel: "Percentage",
@@ -570,11 +633,12 @@ jobs:
       },
     ],
     softSkills: [
-      { name: "Clear Communication", level: "High", desc: "Articulating complex technical concepts to cross-functional peers" },
-      { name: "Team Collaboration", level: "High", desc: "Proven track record in academic and hackathon project squads" },
-      { name: "Time Management", level: "High", desc: "Balancing final-year engineering syllabus with intensive product development" },
       { name: "Problem Solving", level: "High", desc: "Analytical mindset breaking down complex systems into modular solutions" },
+      { name: "Communication", level: "High", desc: "Articulating complex technical concepts to cross-functional peers" },
+      { name: "Teamwork", level: "High", desc: "Proven track record in academic and hackathon project squads" },
+      { name: "Time Management", level: "High", desc: "Balancing final-year engineering syllabus with intensive product development" },
       { name: "Quick Learning", level: "High", desc: "Rapidly adopting emerging AI frameworks like Gemini API & modern stacks" },
+      { name: "Analytical Thinking", level: "High", desc: "Evaluating trade-offs and debugging root causes across databases and applications" },
     ],
   },
 };
